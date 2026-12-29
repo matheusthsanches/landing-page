@@ -2,7 +2,7 @@
 
 **Português** | [English](README.en.md)
 
-Landing page responsiva, com orçamento calculado na hora, feita com HTML, CSS e JavaScript puros. Não tem build nem biblioteca: é só publicar no GitHub Pages.
+Landing page responsiva, com orçamento calculado na hora, feita com HTML, CSS e JavaScript puros. Não usa build nem bibliotecas.
 
 > **A oficina é fictícia.** Nome, preços, endereço e horários foram inventados para este projeto de portfólio.
 
@@ -24,12 +24,9 @@ Landing page responsiva, com orçamento calculado na hora, feita com HTML, CSS e
 
 Baixe o projeto (**Code > Download ZIP**), extraia e abra o `index.html` com dois cliques.
 
-## Como publicar no GitHub Pages
+## Publicação
 
-1. Crie um repositório público no GitHub.
-2. Em **Add file > Upload files**, arraste todo o conteúdo desta pasta, inclusive as subpastas, e confirme em **Commit changes**. O `index.html` precisa ficar na raiz.
-3. Em **Settings > Pages**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`, e salve.
-4. Depois de alguns minutos, o endereço aparece nessa mesma tela.
+O site é estático e funciona no GitHub Pages direto da branch `main`, pasta `/ (root)`, em **Settings > Pages**.
 
 ## Como testar
 

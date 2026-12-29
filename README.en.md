@@ -2,7 +2,7 @@
 
 [Português](README.md) | **English**
 
-A responsive landing page with an instant quote calculator, made with plain HTML, CSS and JavaScript. There is no build step and no library: just publish it on GitHub Pages.
+A responsive landing page with an instant quote calculator, made with plain HTML, CSS and JavaScript. It has no build step and no libraries.
 
 > **The shop is fictitious.** Its name, prices, address and opening hours were made up for this portfolio project.
 
@@ -26,12 +26,9 @@ The page itself is in Portuguese.
 
 Download the project (**Code > Download ZIP**), extract it and double-click `index.html`.
 
-## How to publish it on GitHub Pages
+## Publishing
 
-1. Create a public repository on GitHub.
-2. In **Add file > Upload files**, drag in everything from this folder, including the subfolders, and confirm with **Commit changes**. The `index.html` file must be at the root.
-3. In **Settings > Pages**, choose **Deploy from a branch**, the `main` branch and the `/ (root)` folder, then save.
-4. After a few minutes, the address appears on that same screen.
+The site is static and runs on GitHub Pages straight from the `main` branch, `/ (root)` folder, under **Settings > Pages**.
 
 ## How to test
 
