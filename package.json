@@ -1,0 +1,8 @@
+{
+  "name": "landing-page-oficina",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de demonstração de uma oficina de bicicletas fictícia",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

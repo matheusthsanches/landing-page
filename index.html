@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedal Torto | Oficina de bicicletas (site de demonstração)</title>
+  <meta name="description" content="Landing page de demonstração de uma oficina de bicicletas fictícia, com tabela de preços e orçamento calculado na hora.">
+  <meta name="theme-color" content="#ffcb2e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <p class="aviso">Site de demonstração. A oficina, os preços e o endereço são fictícios.</p>
+    <div class="topo">
+      <a class="marca" href="#inicio">
+        <img src="img/favicon.svg" alt="" width="36" height="36">
+        Pedal Torto
+      </a>
+      <nav aria-label="Principal">
+        <a href="#orcamento">Orçamento</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#horarios">Horários</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="abertura" id="inicio">
+      <div class="abertura-texto">
+        <h1>Conserto de bicicleta com o preço combinado antes</h1>
+        <p>Escolha os serviços, veja o total da mão de obra e leve a bicicleta já sabendo quanto vai pagar.</p>
+        <a class="botao" href="#orcamento">Montar orçamento</a>
+        <p class="situacao" id="situacao" hidden></p>
+      </div>
+
+      <div class="bicicleta">
+        <svg viewBox="36 66 608 356" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- O desenho da bicicleta é usado duas vezes: na sombra da parede e no original. -->
+            <g id="silhueta" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="170" cy="300" r="107" stroke-width="15"/>
+              <circle cx="510" cy="300" r="107" stroke-width="15"/>
+              <path d="M170 300 L310 308 L262 158 Z M310 308 L463 172 L452 134 L262 158" stroke-width="15"/>
+              <path d="M262 158 L250 116 M452 134 L444 104 M463 172 C470 215 484 262 510 300" stroke-width="12"/>
+              <path d="M206 108 C232 114 262 114 292 106" stroke-width="18"/>
+              <path d="M444 104 L484 98 C512 96 514 134 482 136" stroke-width="11"/>
+            </g>
+          </defs>
+
+          <use href="#silhueta" class="sombra" x="34" y="-14"/>
+
+          <g class="raios">
+            <path d="M170 200V400M70 300H270M99 229L241 371M241 229L99 371"/>
+            <path d="M510 200V400M410 300H610M439 229L581 371M581 229L439 371"/>
+          </g>
+          <circle class="pneu" cx="170" cy="300" r="107"/>
+          <circle class="pneu" cx="510" cy="300" r="107"/>
+          <circle class="aro" cx="170" cy="300" r="97"/>
+          <circle class="aro" cx="510" cy="300" r="97"/>
+
+          <path class="corrente" d="M170 286 L310 276 M170 314 L310 340"/>
+          <path class="quadro" d="M170 300 L310 308 L262 158 Z M310 308 L463 172 L452 134 L262 158 M463 172 C470 215 484 262 510 300"/>
+          <path class="luz" d="M270 153 L446 131 M318 294 L454 173"/>
+          <path class="metal" d="M262 158 L250 118 M452 134 L444 104"/>
+          <path class="guidao" d="M444 104 L484 98 C512 96 514 134 482 136"/>
+          <path class="selim" d="M206 108 C232 114 262 114 292 106"/>
+
+          <circle class="coroa" cx="310" cy="308" r="31"/>
+          <path class="metal" d="M310 308 L338 356 M310 308 L282 260"/>
+          <path class="pedal" d="M322 359 H356 M266 257 H298"/>
+          <circle class="cubo" cx="170" cy="300" r="14"/>
+          <circle class="cubo" cx="510" cy="300" r="10"/>
+          <path class="freio" d="M448 186 L482 180 M452 198 L486 192"/>
+
+          <g class="guia">
+            <path d="M104 92 L166 292"/>
+            <path d="M584 92 L484 184"/>
+            <path d="M340 396 L408 338"/>
+          </g>
+        </svg>
+        <a class="peca peca-cambio" href="#s-cambio" data-servico="cambio">Câmbio</a>
+        <a class="peca peca-freio" href="#s-freio" data-servico="freio">Freios</a>
+        <a class="peca peca-pneu" href="#s-pneu" data-servico="pneu">Pneus</a>
+      </div>
+    </section>
+
+    <section class="orcamento" id="orcamento">
+      <h2>Monte seu orçamento</h2>
+      <p class="intro">Os valores são de mão de obra. Peças são cobradas à parte e só entram com a sua aprovação.</p>
+
+      <form id="formulario" novalidate>
+        <div class="escolhas">
+          <fieldset id="grupo-servicos" aria-describedby="erro-servicos">
+            <legend>Serviços</legend>
+            <!-- Os preços vivem só aqui. O JavaScript lê data-preco (em centavos), data-dias e data-inclui. -->
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-revisao" value="revisao" data-nome="Revisão geral" data-preco="18000" data-dias="3" data-inclui="freio cambio">
+              <span><strong>Revisão geral</strong> Limpeza, lubrificação e aperto. Já inclui freios e câmbio.</span>
+              <b>R$ 180,00</b>
+            </label>
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-freio" value="freio" data-nome="Regulagem de freios" data-preco="4500" data-dias="1">
+              <span><strong>Regulagem de freios</strong> Para freio que chia, raspa ou demora a parar.</span>
+              <b>R$ 45,00</b>
+            </label>
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-cambio" value="cambio" data-nome="Regulagem de câmbio" data-preco="5000" data-dias="1">
+              <span><strong>Regulagem de câmbio</strong> Para marcha que pula ou não entra.</span>
+              <b>R$ 50,00</b>
+            </label>
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-pneu" value="pneu" data-nome="Troca de pneu ou câmara" data-preco="3000" data-dias="1">
+              <span><strong>Troca de pneu ou câmara</strong> Valor para uma roda.</span>
+              <b>R$ 30,00</b>
+            </label>
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-roda" value="roda" data-nome="Alinhamento de roda" data-preco="4000" data-dias="2">
+              <span><strong>Alinhamento de roda</strong> Para roda torta ou raio solto. Valor para uma roda.</span>
+              <b>R$ 40,00</b>
+            </label>
+            <label class="servico">
+              <input type="checkbox" name="servico" id="s-corrente" value="corrente" data-nome="Troca de corrente" data-preco="6000" data-dias="1">
+              <span><strong>Troca de corrente</strong> Com limpeza de coroa e cassete.</span>
+              <b>R$ 60,00</b>
+            </label>
+            <p class="erro" id="erro-servicos"></p>
+          </fieldset>
+
+          <div class="campos">
+            <div class="campo">
+              <label for="tipo">Tipo de bicicleta</label>
+              <select id="tipo" name="tipo">
+                <option value="comum" data-acrescimo="0">Comum</option>
+                <option value="eletrica" data-acrescimo="20">Elétrica (acréscimo de 20%)</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" autocomplete="name" maxlength="60" required aria-describedby="erro-nome">
+              <p class="erro" id="erro-nome"></p>
+            </div>
+            <div class="campo">
+              <label for="data">Dia em que vai levar</label>
+              <input id="data" name="data" type="date" required aria-describedby="erro-data">
+              <p class="erro" id="erro-data"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="resumo">
+          <h3>Seu orçamento</h3>
+          <noscript><p>Para calcular o total, ative o JavaScript. Os preços de cada serviço estão na lista.</p></noscript>
+          <ul id="itens"></ul>
+          <div id="valores" aria-live="polite" hidden>
+            <p class="total" id="total">R$ 0,00</p>
+            <p id="prazo">Marque um serviço para ver o total.</p>
+          </div>
+          <button class="botao" type="submit" id="gerar" hidden>Gerar mensagem</button>
+          <div id="resultado" hidden>
+            <label for="mensagem">Mensagem pronta para copiar</label>
+            <textarea id="mensagem" rows="9" readonly></textarea>
+            <button class="botao claro" type="button" id="copiar">Copiar mensagem</button>
+            <p id="aviso-copia" role="status"></p>
+          </div>
+          <p class="nota">Nada é enviado nem guardado por este site.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="passos" id="como-funciona">
+      <h2>Como funciona</h2>
+      <ol>
+        <li><h3>Você traz</h3><p>Olhamos a bicicleta junto com você, no balcão, e conferimos o orçamento.</p></li>
+        <li><h3>Você aprova</h3><p>Se aparecer outro defeito ou faltar peça, avisamos o valor antes de mexer.</p></li>
+        <li><h3>Você testa</h3><p>Na retirada, você dá uma volta. Se algo não ficou bom, a gente ajusta na hora.</p></li>
+      </ol>
+    </section>
+
+    <section class="visita" id="horarios">
+      <div>
+        <h2>Horários e endereço</h2>
+        <address>Rua do Exemplo, 123<br>Bairro Fictício</address>
+        <p>Não precisa agendar para deixar a bicicleta.</p>
+      </div>
+      <table>
+        <caption class="so-leitor">Horário de funcionamento por dia da semana</caption>
+        <thead class="so-leitor"><tr><th scope="col">Dia</th><th scope="col">Horário</th></tr></thead>
+        <!-- data-dia segue o padrão do JavaScript (0 = domingo). Linha sem data-abre significa fechado. -->
+        <tbody id="tabela-horarios">
+          <tr data-dia="1" data-abre="8" data-fecha="18"><th scope="row">Segunda</th><td>8h às 18h</td></tr>
+          <tr data-dia="2" data-abre="8" data-fecha="18"><th scope="row">Terça</th><td>8h às 18h</td></tr>
+          <tr data-dia="3" data-abre="8" data-fecha="18"><th scope="row">Quarta</th><td>8h às 18h</td></tr>
+          <tr data-dia="4" data-abre="8" data-fecha="18"><th scope="row">Quinta</th><td>8h às 18h</td></tr>
+          <tr data-dia="5" data-abre="8" data-fecha="18"><th scope="row">Sexta</th><td>8h às 18h</td></tr>
+          <tr data-dia="6" data-abre="8" data-fecha="12"><th scope="row">Sábado</th><td>8h às 12h</td></tr>
+          <tr data-dia="0"><th scope="row">Domingo</th><td>Fechada</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="perguntas" id="perguntas">
+      <h2>Perguntas comuns</h2>
+      <div>
+        <details><summary>O valor pode mudar depois?</summary><p>A mão de obra dos serviços escolhidos, não. Peças e serviços extras só entram depois que você aprova.</p></details>
+        <details><summary>Por que a bicicleta elétrica custa mais?</summary><p>Motor, bateria e fiação precisam ser soltos e religados, e isso aumenta o tempo de trabalho.</p></details>
+        <details><summary>Posso levar minhas próprias peças?</summary><p>Pode. Conferimos se servem na sua bicicleta antes de instalar.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Pedal Torto</strong> não existe. Este site é um projeto de portfólio, feito com HTML, CSS e JavaScript puros.</p>
+    <p><a href="https://github.com/matheusthsanches">Ver o GitHub do autor</a></p>
+  </footer>
+
+  <script src="js/regras.js"></script>
+  <script src="js/pagina.js"></script>
+</body>
+</html>
